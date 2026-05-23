@@ -1,0 +1,70 @@
+plugins {
+    id 'fabric-loom' version '1.8.10'
+    id 'maven-publish'
+}
+
+group = project.maven_group
+version = project.mod_version
+base { archivesName = project.archives_base_name }
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://maven.fabricmc.net/' }
+    maven { url = 'https://maven.impactdev.net/repository/development/' }
+    maven { url = 'https://jitpack.io' }
+    // ColoredGlowLib — Cardinal Components (dependencia de CGL)
+    maven { url = 'https://maven.ladysnake.org/releases' }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+
+    modCompileOnly "com.cobblemon:fabric:${cobblemon_version}"
+
+    // CobblemonMegaShowdown — necesario para auto-mega del NPC en Frente de Batalla
+    // Coloca el JAR de MegaShowdown en la carpeta libs/ del proyecto
+    // (ej: CobblemonMegaShowdown-fabric-X.Y.Z.jar)
+    modCompileOnly fileTree(dir: 'libs', include: ['CobblemonMegaShowdown*.jar'])
+    modCompileOnly fileTree(dir: 'libs', include: ['mega_showdown*.jar'])
+
+    // ColoredGlowLib — compile-only (el JAR va en libs/ del servidor como mod separado)
+    // Poner el JAR compilado de ColoredGlowLib en libs/ColoredGlowLib*.jar
+    modCompileOnly fileTree(dir: 'libs', include: ['ColoredGlowLib*.jar', 'coloredglowlib*.jar'])
+
+    // Cardinal Components API — dependencia transitiva de ColoredGlowLib
+    // compileOnly (no modCompileOnly) para evitar que Loom intente remapear sus fuentes
+    compileOnly "org.ladysnake.cardinal-components-api:cardinal-components-base:6.1.2"
+    compileOnly "org.ladysnake.cardinal-components-api:cardinal-components-entity:6.1.2"
+    compileOnly "org.ladysnake.cardinal-components-api:cardinal-components-scoreboard:6.1.2"
+
+    // Libs locales: CobblemonNPCs + GooeyLibs2
+    modImplementation fileTree(dir: 'libs', include: ['*.jar'])
+    compileOnly "org.jetbrains.kotlin:kotlin-stdlib:2.0.0"
+    compileOnly "org.jetbrains.kotlin:kotlin-reflect:2.0.0"
+
+    // Lombok eliminado — clases reescritas con getters/setters explícitos
+
+    // SnakeYAML for writing trainers.yml
+    implementation "org.yaml:snakeyaml:2.2"
+    include "org.yaml:snakeyaml:2.2"
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(java_version.toInteger())
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = java_version.toInteger()
+}
+
+processResources {
+    inputs.property "version", project.version
+    filteringCharset = 'UTF-8'
+    filesMatching('fabric.mod.json') {
+        expand version: project.version
+    }
+}

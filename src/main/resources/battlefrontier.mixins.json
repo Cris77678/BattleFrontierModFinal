@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "package": "com.tuservidor.battlefrontier.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "CommandBlockMixin",
+    "NpcInvulnerableMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -1,0 +1,74 @@
+# Ejemplo de archivo de entrenadores para BattleFrontier
+# Coloca este archivo en: config/battlefrontier/trainers/
+#
+# Campos por Pokémon:
+#   species:    ID del Pokémon (cobblemon:charizard)
+#   level:      Nivel base (puede ser sobreescrito por levelScaled si la ronda >= roundForScaledLevel)
+#   held_item:  (OPCIONAL) Item equipado. Si coincide con npcMegaStones en frontier.json,
+#               el NPC mega-evolucionará automáticamente al inicio de la batalla.
+
+trainers:
+  - trainer_id: "entrenador_normal"
+    trainer_name: "Entrenador Juan"
+    pokemon_team:
+      - species: "cobblemon:dragonite"
+        level: 100
+      - species: "cobblemon:garchomp"
+        level: 100
+      - species: "cobblemon:salamence"
+        level: 100
+      - species: "cobblemon:flygon"
+        level: 100
+      - species: "cobblemon:altaria"
+        level: 100
+      - species: "cobblemon:haxorus"
+        level: 100
+
+  - trainer_id: "maestro_mega"
+    trainer_name: "Maestro Mega Steven"
+    pokemon_team:
+      # Charizard con Charizardite X → mega evoluciona a Mega Charizard X
+      - species: "cobblemon:charizard"
+        level: 100
+        held_item: "mega_showdown:charizardite_x"
+      # Garchomp con Garchompita → Mega Garchomp
+      - species: "cobblemon:garchomp"
+        level: 100
+        held_item: "mega_showdown:garchompite"
+      # Gengar con Gengarita → Mega Gengar
+      - species: "cobblemon:gengar"
+        level: 100
+        held_item: "mega_showdown:gengarite"
+      # Lucario con Lucarionita → Mega Lucario
+      - species: "cobblemon:lucario"
+        level: 100
+        held_item: "mega_showdown:lucarionite"
+      # Absol con Absolita → Mega Absol
+      - species: "cobblemon:absol"
+        level: 100
+        held_item: "mega_showdown:absolite"
+      # Alakazam con Alakazamita → Mega Alakazam
+      - species: "cobblemon:alakazam"
+        level: 100
+        held_item: "mega_showdown:alakazite"
+
+  - trainer_id: "campeon_ronda_alta"
+    trainer_name: "Campeón Drake"
+    pokemon_team:
+      # Desde ronda 8, estos serán nivel 120 automáticamente
+      - species: "cobblemon:metagross"
+        level: 100
+        held_item: "mega_showdown:metagrossite"
+      - species: "cobblemon:charizard"
+        level: 100
+        held_item: "mega_showdown:charizardite_y"
+      - species: "cobblemon:blaziken"
+        level: 100
+        held_item: "mega_showdown:blazikenite"
+      - species: "cobblemon:alakazam"
+        level: 100
+        held_item: "mega_showdown:alakazite"
+      - species: "cobblemon:scizor"
+        level: 100
+      - species: "cobblemon:dragonite"
+        level: 100

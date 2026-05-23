@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "battlefrontier",
+  "version": "${version}",
+  "name": "Battle Frontier",
+  "description": "Export your Pokémon party as a CobblemonNPCs trainer definition with one command.",
+  "authors": ["TuServidor"],
+  "license": "All-Rights-Reserved",
+  "environment": "server",
+  "entrypoints": {
+    "server": ["com.tuservidor.battlefrontier.BattleFrontier"]
+  },
+  "mixins": [
+    "battlefrontier.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.10",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*",
+    "cobblemon": ">=1.7.0",
+    "cobblemonnpcs": ">=0.1.0"
+  }
+}
